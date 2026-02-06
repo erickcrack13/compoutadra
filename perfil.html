@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil del Cliente - Tienda KING DISEÑO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* SECCIÓN 1: ESTILOS GENERALES Y VIDEO/IMAGEN DE FONDO */
+        /* ==================================== */
+
+        /* Estilos generales para el cuerpo de la página */
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Alinea el contenido al inicio verticalmente */
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+            position: relative;
+            padding-bottom: 40px; /* Espacio para el pie de página o margen inferior */
+            overflow-x: hidden; /* Evita el scroll horizontal en caso de desbordamiento */
+        }
+
+        /* Contenedor para oscurecer el fondo si la imagen no es suficiente */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 58, 138, 0.8);
+            z-index: -1;
+        }
+
+
+
+        /* ==================================== */
+        /* FIN SECCIÓN 1 */
+        /* ==================================== */
+
+
+        /* ==================================== */
+        /* SECCIÓN 2: ESTILOS DEL ENCABEZADO (HEADER) - ANTES .top-bar */
+        /* ==================================== */
+        .header { /* Renombrado de .top-bar a .header */
+            position: fixed; /* Fija la barra en la parte superior */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #0f172a 0%, #1e40af 100%); /* Colores oficiales de KING DISEÑO */
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Espacia el botón de inicio y la info del usuario */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000; /* Asegura que esté por encima de otros elementos */
+            box-sizing: border-box; /* Incluye padding en el ancho total */
+            gap: 15px; /* Espacio entre los elementos del header */
+            animation: headerGlow 3s ease-in-out infinite alternate;
+        }
+
+        .header .user-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Espacio entre el icono y el nombre */
+        }
+
+        .header .user-profile-info .user-icon {
+            /* Estilo para el icono SVG de usuario */
+            width: 28px; /* Tamaño del icono */
+            height: 28px;
+            fill: currentColor; /* El color del icono será el mismo que el texto (blanco) */
+        }
+
+        .header .user-profile-info .user-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 0; /* Elimina márgenes predeterminados */
+        }
+
+        /* Estilos para el botón "Volver al Inicio" dentro de la barra superior */
+        .header .back-home-button {
+            position: static; /* Elimina el posicionamiento absoluto */
+            background: none; /* Sin fondo */
+            border: none; /* Sin borde */
+            color: #fff;
+            padding: 0; /* Sin padding */
+            border-radius: 0;
+            text-decoration: underline;
+            font-size: 1em;
+            font-weight: 500;
+            transition: none; /* Sin transiciones */
+            backdrop-filter: none;
+            z-index: auto;
+            margin-left: auto; /* Empuja el botón a la derecha */
+            white-space: nowrap; /* Evita que el texto se rompa */
+        }
+        .header .back-home-button:hover {
+            text-decoration: none; /* Quita el subrayado al pasar el ratón */
+            transform: none;
+            border-color: none;
+            background: none;
+        }
+
+        /* ==================================== */
+        /* FIN SECCIÓN 2 */
+        /* ==================================== */
+
+        @keyframes headerGlow {
+            0% { box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+            100% { box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4); }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* ==================================== */
+        /* SECCIÓN 3: ESTILOS DEL BOTÓN DE MENÚ "HOT DOG" (HAMBURGUESA) - ¡NUEVO! */
+        /* ==================================== */
+        .hotdog-menu-button {
+            display: none; /* Oculto por defecto en desktop */
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            position: relative;
+            z-index: 100; /* Asegura que esté por encima de todo */
+            color: #ffffff;
+            font-size: 1.5em;
+            flex-shrink: 0; /* Evita que se encoja */
+        }
+
+        .hotdog-menu-icon {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+
+        .hotdog-menu-icon::before,
+        .hotdog-menu-icon::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            position: absolute;
+            transition: transform 0.3s ease;
+        }
+
+        .hotdog-menu-icon::before {
+            top: -10px;
+        }
+
+        .hotdog-menu-icon::after {
+            top: 10px;
+        }
+
+        /* Animation for closing the menu (X icon) */
+        .hotdog-menu-button.open .hotdog-menu-icon {
+            background-color: transparent;
+        }
+
+        .hotdog-menu-button.open .hotdog-menu-icon::before {
+            transform: translateY(10px) rotate(45deg);
+        }
+
+        .hotdog-menu-button.open .hotdog-menu-icon::after {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        /* ==================================== */
+        /* FIN SECCIÓN 3 */
+        /* ==================================== */
+
+
+        /* ==================================== */
+        /* SECCIÓN 4: ESTILOS DEL CONTENIDO DEL MENÚ PRINCIPAL (TODAS LAS PANTALLAS) - ¡NUEVO! */
+        /* ==================================== */
+        .dropdown-menu-content {
+            display: none; /* Por defecto oculto */
+            flex-direction: column;
+            align-items: flex-start; /* Alinea los ítems a la izquierda */
+            background: rgba(99, 102, 241, 0.95); /* Fondo azul con transparencia */
+            padding: 20px; /* Aumenta el padding */
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: absolute;
+            top: 60px; /* Ajustado a la altura del header */
+            left: 0;
+            width: 250px; /* Ancho fijo para el menú */
+            max-width: calc(100% - 40px); /* Asegura que no se desborde en pantallas muy pequeñas */
+            z-index: 990; /* Por encima del contenido principal, pero debajo del botón de hamburguesa y header */
+            transform-origin: top left;
+            opacity: 0;
+            transform: scaleY(0);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            box-sizing: border-box; /* Incluye padding en el ancho */
+        }
+
+        /* Clase para mostrar el menú */
+        .dropdown-menu-content.active {
+            display: flex;
+            opacity: 1;
+            transform: scaleY(1);
+        }
+
+        .dropdown-menu-content a,
+        .dropdown-menu-content button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 600;
+            padding: 10px 0; /* Padding vertical para cada ítem */
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            text-decoration: none; /* Para enlaces */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Separador entre ítems */
+        }
+
+        .dropdown-menu-content a:last-child,
+        .dropdown-menu-content button:last-child {
+            border-bottom: none; /* Elimina el borde del último ítem */
+        }
+
+        .dropdown-menu-content a:hover,
+        .dropdown-menu-content button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        /* ==================================== */
+        /* FIN SECCIÓN 4 */
+        /* ==================================== */
+
+
+        /* Ajusta el margen superior del contenedor principal para que no quede oculto por la barra fija */
+        .profile-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.10);
+            width: 1200px;
+            max-width: 95vw;
+            text-align: center;
+            box-sizing: border-box;
+            z-index: 1;
+            margin-top: 120px; /* Margen para dejar espacio a la barra superior (altura de top-bar + padding) */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Estilos para el título principal dentro del profile-container */
+        .profile-container h1 {
+            font-family: 'Playfair Display', serif;
+            color: #3730a3;
+            margin-top: 0; /* Elimina el margen superior si ya hay un título en la barra superior */
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        /* Estilos para los subtítulos de sección */
+        .profile-container h2 {
+            font-family: 'Playfair Display', serif;
+            color: #4f46e5;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 10px;
+        }
+
+        /* Estilos para párrafos de texto */
+        p {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Estilos para las cajas de información */
+        .info-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 255, 0.9) 100%);
+            border: 1px solid rgba(224, 231, 255, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 35px;
+            text-align: left;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .info-box:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-box p {
+            margin: 8px 0;
+            font-size: 1em;
+            color: #555;
+        }
+
+        .info-box strong {
+            color: #3730a3;
+        }
+
+        /* Estilos para la sección de acciones de la billetera */
+        .wallet-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .wallet-actions input {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            width: 100px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+
+        .wallet-actions button {
+            padding: 8px 15px;
+            font-size: 0.95em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .wallet-actions button.deposit {
+            background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border: none;
+        }
+        .wallet-actions button.deposit:hover {
+            background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+            transform: translateY(-1px);
+        }
+        .wallet-actions button.withdraw {
+            background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            border: none;
+        }
+        .wallet-actions button.withdraw:hover {
+            background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+            transform: translateY(-1px);
+        }
+
+        /* Estilos para tablas (Historial de Compras y Productos Seleccionados) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #e0e7ff;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #6366f1;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f0f4ff;
+        }
+
+        /* Estilos para botones de acción dentro de las tablas (eliminar, comprar) */
+        .table-actions button {
+            padding: 6px 10px;
+            font-size: 0.85em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+        }
+        .table-actions .remove-button {
+            background-color: #ef4444;
+            color: white;
+        }
+        .table-actions .remove-button:hover {
+            background-color: #dc2626;
+        }
+        .table-actions .buy-button {
+            background-color: #2563eb;
+            color: white;
+            margin-left: 5px;
+        }
+        .table-actions .buy-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Estilos para los botones de historial */
+        .history-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .print-history-button, .clear-history-button {
+            background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+
+        .print-history-button:hover, .clear-history-button:hover {
+            background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+            transform: translateY(-2px);
+        }
+
+        .print-history-button:disabled, .clear-history-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .clear-history-button {
+            background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .clear-history-button:hover {
+            background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+        }
+
+        /* Estilos para el grupo de botones principales (página de pago, cerrar sesión) */
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .button-group button, .button-group a {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.08em;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button-group button::before, .button-group a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .button-group button:hover::before, .button-group a:hover::before {
+            left: 100%;
+        }
+
+        .button-group button:hover, .button-group a:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Estilo específico para el botón de cerrar sesión */
+        #logout-button {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        #logout-button:hover {
+            background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        /* --- NUEVOS ESTILOS PARA LA SECCIÓN DE PRODUCTOS Y CARRITO --- */
+        .product-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .product-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .product-categories button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .product-categories button:hover {
+            background-color: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .product-categories button.active {
+            background-color: #3730a3;
+            box-shadow: 0 6px 20px rgba(55, 48, 163, 0.5);
+            transform: scale(1.05);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            background: #f8faff;
+            border-radius: 12px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            max-height: 500px; /* Altura máxima para scroll */
+            overflow-y: auto; /* Scroll vertical */
+        }
+
+        .product-item {
+            background-color: #fff;
+            border: 1px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+            z-index: 0;
+        }
+
+        .product-item:hover::before {
+            left: 100%;
+        }
+
+        .product-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .product-item > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-item img {
+            max-width: 100%;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-item h3 {
+            font-size: 1.2em;
+            color: #3730a3;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-item p {
+            font-size: 1.1em;
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .product-item .price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #0ea5e9;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product-item .stock {
+            font-size: 0.9em;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        .stock-available { color: #16a34a; font-weight: 600; background: rgba(22, 163, 74, 0.1); padding: 2px 6px; border-radius: 10px; }
+        .stock-low { color: #f59e0b; font-weight: 600; background: rgba(245, 158, 11, 0.1); padding: 2px 6px; border-radius: 10px; }
+        .stock-out { color: #dc2626; font-weight: 600; background: rgba(220, 38, 38, 0.1); padding: 2px 6px; border-radius: 10px; }
+
+
+        .product-item button {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+        }
+
+        .product-item button:hover {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(34, 197, 94, 0.4);
+        }
+
+        .product-item button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Estilos mejorados para el carrito */
+        #cart-container {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .empty-cart svg {
+            width: 64px;
+            height: 64px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .empty-cart p {
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border: 1px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cart-item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .cart-item-image img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #e0e7ff;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #3730a3;
+            margin: 0 0 5px 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cart-item-price {
+            font-size: 1em;
+            color: #0ea5e9;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .qty-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .qty-btn:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .qty-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .quantity-display {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #3730a3;
+            min-width: 30px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .remove-item-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(239, 68, 68, 0.3);
+        }
+
+        .remove-item-btn:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            transform: scale(1.1);
+        }
+
+        .cart-item-subtotal {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #0ea5e9;
+            margin-top: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cart-summary {
+            background: linear-gradient(135deg, #f8faff 0%, #e0e7ff 100%);
+            border: 1px solid #e0e7ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .total-label {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #3730a3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .total-amount {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #0ea5e9;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cart-notice {
+            font-size: 0.9em;
+            color: #64748b;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .checkout-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkout-buttons button {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05em;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+
+        .checkout-buttons button:hover {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            transform: translateY(-2px);
+        }
+
+        .checkout-buttons button#clear-cart-button {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .checkout-buttons button#clear-cart-button:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+        }
+
+        .checkout-buttons button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        /* --- FIN NUEVOS ESTILOS --- */
+
+
+        /* Media Queries para responsividad */
+        @media (max-width: 768px) {
+            .header {
+                padding: 10px 15px;
+                justify-content: flex-start; /* Alinea los ítems a la izquierda */
+            }
+            .header .hotdog-menu-button { /* Muestra el botón de hamburguesa */
+                display: block;
+                order: -1; /* Lo mueve al principio */
+            }
+            .header .user-profile-info {
+                margin-left: 15px; /* Pequeño margen entre el botón y la info de usuario */
+            }
+            .header .user-profile-info .user-icon {
+                width: 24px;
+                height: 24px;
+            }
+            .header .user-profile-info .user-name {
+                font-size: 1em;
+            }
+            .header .back-home-button {
+                font-size: 0.9em;
+                margin-left: auto; /* Mantiene el botón de inicio a la derecha */
+            }
+            .profile-container {
+                padding: 25px;
+                width: 95vw;
+                margin-top: 80px; /* Ajusta el margen superior para la barra más pequeña */
+            }
+            .profile-container h1 {
+                font-size: 2em;
+            }
+            .profile-container h2 {
+                font-size: 1.5em;
+            }
+            .info-box {
+                padding: 15px;
+            }
+            th, td {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+            .wallet-actions {
+                flex-direction: column;
+                align-items: center; /* Centra los elementos cuando son columna */
+            }
+            .wallet-actions input {
+                width: calc(100% - 16px);
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .button-group button, .button-group a {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .dropdown-menu-content {
+                left: 0;
+                top: 60px; /* Asegura que baje lo suficiente */
+                max-width: 250px; /* Mantiene un ancho razonable */
+                padding: 15px; /* Ajusta el padding para móviles */
+            }
+            /* Productos y carrito responsividad */
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 15px;
+                padding: 15px;
+            }
+            .product-item img {
+                height: 100px;
+            }
+            .product-item h3 {
+                font-size: 1.1em;
+            }
+            .product-item .price {
+                font-size: 1.2em;
+            }
+            #cart-container .quantity-input {
+                width: 50px;
+            }
+            .checkout-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .checkout-buttons button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-container {
+                padding: 20px;
+            }
+            .profile-container h1 {
+                font-size: 1.8em;
+            }
+            .profile-container h2 {
+                font-size: 1.3em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .dropdown-menu-content {
+                width: 100%; /* El menú ocupa todo el ancho */
+                max-width: none; /* Elimina la restricción de ancho máximo */
+                left: 0;
+                border-radius: 0;
+                border-bottom-left-radius: 12px; /* Mantiene el radio inferior */
+                border-bottom-right-radius: 12px;
+            }
+            .header .user-profile-info .user-name {
+                font-size: 0.9em; /* Reduce el tamaño del nombre en pantallas pequeñas */
+            }
+            .product-grid {
+                grid-template-columns: 1fr; /* Una columna en pantallas muy pequeñas */
+                gap: 20px;
+            }
+        }
+
+        .cashea-banner {
+            background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%) !important;
+            border: 1px solid #fff59d !important;
+            border-left: 6px solid #fbc02d !important;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+    </style>
+    <script src="/js/api-client.js"></script>
+</head>
+<body>
+    <div class="header">
+        <button class="hotdog-menu-button" id="hotdog-menu-toggle">
+            <span class="hotdog-menu-icon"></span>
+        </button>
+
+        <div class="user-profile-info">
+            <svg class="user-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z"/>
+            </svg>
+            <span id="top-bar-user-name" class="user-name">Cliente</span>
+        </div>
+
+        <a href="index.html" class="back-home-button">Volver al Inicio</a>
+
+        <div class="dropdown-menu-content" id="main-menu-content">
+            <a href="#" id="go-to-inventory-btn">Ver Inventario Completo</a>
+            <button id="ir-gestion-btn">Gestionar Inventario</button>
+            <button id="admin-login-btn">Acceso Administrativo</button>
+            <a href="soporte tecnico.html">Soporte Técnico</a>
+        </div>
+    </div>
+
+    <!-- Aceptamos Cashea Section -->
+    <div class="cashea-accept-section" style="max-width: 1200px; margin: 100px auto; padding: 0 20px; text-align: center;">
+        <div class="cashea-accept-card" style="background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%); border: 2px solid #fbc02d; border-radius: 20px; padding: 30px; display: inline-flex; align-items: center; gap: 20px; box-shadow: 0 8px 32px rgba(251, 192, 45, 0.3);">
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="width: 80px; height: 80px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); flex-shrink: 0;">
+                <rect width="512" height="512" rx="100" fill="#FBC02D"/>
+                <path d="M350 256c0-52-42-94-94-94s-94 42-94 94 42 94 94 94" stroke="#ffffff" stroke-width="45" stroke-linecap="round" fill="none"/>
+                <circle cx="256" cy="256" r="35" fill="#ffffff"/>
+            </svg>
+            <div>
+                <h2 style="margin: 0 0 10px 0; color: #f57f17; font-family: 'Playfair Display', serif; font-size: 1.8rem;">¡Aceptamos Cashea!</h2>
+                <p style="margin: 0; color: #333; font-size: 1.1rem;">Paga tus compras en cuotas sin intereses. ¡Compra ahora y paga después!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <h1 id="welcome-message">¡Bienvenido, Cliente!</h1>
+
+        <div class="info-box payment-banner" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border: 2px solid #2196f3; border-left: 6px solid #0d47a1; display: flex; align-items: center; gap: 20px;">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="width: 60px; height: 60px; color: #2196f3; flex-shrink: 0;">
+                <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+            </svg>
+            <div>
+                <h2 style="margin-top: 0; margin-bottom: 10px; color: #0d47a1; border-bottom: none;">¡Realiza tu Pedido!</h2>
+                <p style="margin: 0 0 10px 0; color: #333;">Si quieres hacer nuestro pedido, haz clic en el botón:</p>
+                <button onclick="window.location.href='erick.html'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 1em; font-weight: 600; box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3); transition: all 0.3s ease;">Ir a Pago</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>Información Personal</h2>
+            <p id="user-info">Cargando información...</p>
+        </div>
+
+        <div class="info-box">
+            <h2>Mi Billetera</h2>
+            <p><strong>Saldo Actual:</strong> <span id="wallet-balance">Cargando...</span></p>
+            <div class="wallet-actions">
+                <input type="number" id="amount-input" placeholder="Monto" min="0.01" step="0.01">
+                <button class="deposit" id="deposit-button">Depositar</button>
+                <button class="withdraw" id="withdraw-button">Retirar</button>
+            </div>
+            <p id="wallet-message" class="error-message" style="display: none;"></p>
+        </div>
+
+        <div class="info-box product-section">
+            <h2>Nuestros Productos</h2>
+            <div class="product-categories">
+                <button class="category-button active" data-category="todos">Todos</button>
+                <button class="category-button" data-category="accesorios">Accesorios</button>
+                <button class="category-button" data-category="computadoras">Computadoras</button>
+                <button class="category-button" data-category="componentes">Componentes</button>
+                <button class="category-button" data-category="perifericos">Periféricos</button>
+            </div>
+            <div id="product-list" class="product-grid">
+                <p>Cargando productos...</p>
+            </div>
+        </div>
+
+        <div class="info-box" id="cart-box">
+            <h2>Mi Carrito de Compras</h2>
+            <div id="cart-container">
+                <p>Tu carrito está vacío.</p>
+            </div>
+            <div class="checkout-buttons">
+                <button id="clear-cart-button" disabled>Vaciar Carrito</button>
+                <button id="checkout-button" disabled>Comprar Ahora</button>
+            </div>
+            <p id="cart-message" class="error-message" style="display: none;"></p>
+        </div>
+
+        <div class="info-box">
+            <h2>Historial de Compras</h2>
+            <div id="purchase-history-container">
+                <p>Cargando historial...</p>
+            </div>
+            <div class="history-buttons">
+                <button id="print-history-button" class="print-history-button">Imprimir Historial</button>
+                <button id="clear-history-button" class="clear-history-button" onclick="clearPurchaseHistory()">Limpiar Historial</button>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="logout-button">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Constantes y Referencias a Elementos del DOM ---
+        const welcomeMessage = document.getElementById('welcome-message');
+        const userInfo = document.getElementById('user-info');
+        const walletBalanceSpan = document.getElementById('wallet-balance');
+        const amountInput = document.getElementById('amount-input');
+        const depositButton = document.getElementById('deposit-button');
+        const withdrawButton = document.getElementById('withdraw-button');
+        const walletMessage = document.getElementById('wallet-message');
+        const purchaseHistoryContainer = document.getElementById('purchase-history-container');
+        const logoutButton = document.getElementById('logout-button');
+        const topBarUserName = document.getElementById('top-bar-user-name');
+
+        // --- Referencias a Elementos del DOM para el menú de hamburguesa ---
+        const hotdogMenuToggle = document.getElementById('hotdog-menu-toggle');
+        const mainMenuContent = document.getElementById('main-menu-content');
+        const goToInventoryBtn = document.getElementById('go-to-inventory-btn'); // Nuevo botón de inventario
+        const irGestionBtn = document.getElementById('ir-gestion-btn');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+
+        // --- Nuevas referencias para la tienda y el carrito ---
+        const productListDiv = document.getElementById('product-list');
+        const categoryButtons = document.querySelectorAll('.category-button');
+        const cartContainer = document.getElementById('cart-container');
+        const clearCartButton = document.getElementById('clear-cart-button');
+        const checkoutButton = document.getElementById('checkout-button');
+        const cartMessage = document.getElementById('cart-message');
+
+        let currentClientCedula = ''; // Variable para almacenar la cédula del cliente loggeado
+        let productsData = []; // Almacenará los productos del inventario
+        let cart = []; // Almacenará los productos en el carrito
+
+        // --- Función para cargar los datos del usuario y mostrarlos ---
+        function loadClientData() {
+            if (sessionStorage.getItem('clientLoggedIn') !== 'true') {
+                window.location.href = './acceso_cliente.html';
+                return;
+            }
+
+            currentClientCedula = sessionStorage.getItem('clientCedula');
+            if (currentClientCedula) {
+                const storedUser = localStorage.getItem(currentClientCedula);
+                if (storedUser) {
+                    let userData = JSON.parse(storedUser);
+
+                    // Inicializar datos del cliente si no existen
+                    if (typeof userData.balance === 'undefined') {
+                        userData.balance = 1000.00;
+                    }
+                    if (!userData.purchases) {
+                        userData.purchases = [
+                            { id: '001', date: '2025-07-10', item: 'Laptop Gaming', amount: 1200.00, status: 'Completada' },
+                            { id: '002', date: '2025-07-05', item: 'Mouse Inalámbrico', amount: 35.50, status: 'Completada' }
+                        ];
+                    }
+                    // Cargar carrito del usuario o inicializar vacío
+                    cart = userData.cart || [];
+
+                    // Actualizar la visualización de la información del usuario
+                    welcomeMessage.textContent = `¡Bienvenido, ${userData.name || 'Cliente'}!`;
+                    topBarUserName.textContent = userData.name || 'Cliente'; // Actualiza el nombre en la barra superior
+                    userInfo.innerHTML = `
+                        <p><strong>Cédula:</strong> ${userData.cedula}</p>
+                        <p><strong>Nombre:</strong> ${userData.name || 'N/A'}</p>
+                        <p><strong>Correo:</strong> ${userData.email || 'N/A'}</p>
+                        <p><strong>Teléfono:</strong> ${userData.phone || 'N/A'}</p>
+                    `;
+                    
+                    updateWalletBalance(userData.balance);
+                    renderPurchaseHistory(userData.purchases);
+                    renderCart(); // Renderiza el carrito al cargar la página del perfil
+                    saveClientData(userData); // Guarda datos actualizados (si se inicializaron)
+                } else {
+                    alert('Error: Datos del cliente no encontrados.');
+                    logoutUser();
+                }
+            } else {
+                alert('Error: Cédula del cliente no disponible.');
+                logoutUser();
+            }
+        }
+
+        /**
+         * Guarda los datos actuales del cliente en localStorage.
+         * @param {object} userData - Objeto con los datos actualizados del cliente.
+         */
+        function saveClientData(userData) {
+            localStorage.setItem(currentClientCedula, JSON.stringify(userData));
+        }
+
+        /**
+         * Actualiza el saldo de la billetera y guarda los datos del cliente.
+         * @param {number} newBalance - El nuevo saldo de la billetera.
+         */
+        function updateWalletBalance(newBalance) {
+            walletBalanceSpan.textContent = `$${newBalance.toFixed(2)}`;
+            let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+            userData.balance = newBalance;
+            saveClientData(userData);
+        }
+
+        /**
+         * Muestra un mensaje temporal en la billetera.
+         * @param {string} message - El mensaje a mostrar.
+         * @param {boolean} isError - True si es un mensaje de error, false para éxito.
+         */
+        function showWalletMessage(message, isError = false) {
+            walletMessage.textContent = message;
+            walletMessage.style.display = 'block';
+            walletMessage.style.color = isError ? 'var(--red-error)' : 'var(--primary-blue)';
+            setTimeout(() => {
+                walletMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // --- Funciones de Billetera ---
+        depositButton.addEventListener('click', () => {
+            let amount = parseFloat(amountInput.value);
+            if (isNaN(amount) || amount <= 0) {
+                showWalletMessage('Por favor, ingrese un monto válido para depositar.', true);
+                return;
+            }
+
+            let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+            userData.balance += amount;
+            updateWalletBalance(userData.balance);
+            showWalletMessage(`Depósito de $${amount.toFixed(2)} realizado con éxito.`, false);
+            amountInput.value = ''; // Limpiar el input
+        });
+
+        withdrawButton.addEventListener('click', () => {
+            let amount = parseFloat(amountInput.value);
+            if (isNaN(amount) || amount <= 0) {
+                showWalletMessage('Por favor, ingrese un monto válido para retirar.', true);
+                return;
+            }
+
+            let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+            if (userData.balance >= amount) {
+                userData.balance -= amount;
+                updateWalletBalance(userData.balance);
+                showWalletMessage(`Retiro de $${amount.toFixed(2)} realizado con éxito.`, false);
+                amountInput.value = ''; // Limpiar el input
+            } else {
+                showWalletMessage('Saldo insuficiente para realizar el retiro.', true);
+            }
+        });
+
+        // --- Funciones de Historial de Compras ---
+        function renderPurchaseHistory(purchases) {
+            if (!purchases || purchases.length === 0) {
+                purchaseHistoryContainer.innerHTML = '<p>No tienes compras registradas aún.</p>';
+                return;
+            }
+
+            let tableHtml = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID de Compra</th>
+                            <th>Fecha</th>
+                            <th>Artículo</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            purchases.forEach(purchase => {
+                tableHtml += `
+                    <tr>
+                        <td>${purchase.id}</td>
+                        <td>${purchase.date}</td>
+                        <td>${purchase.item}</td>
+                        <td>$${purchase.amount.toFixed(2)}</td>
+                        <td>${purchase.status}</td>
+                    </tr>
+                `;
+            });
+            tableHtml += `
+                    </tbody>
+                </table>
+            `;
+            purchaseHistoryContainer.innerHTML = tableHtml;
+        }
+
+        /**
+         * Limpia el historial de compras del cliente.
+         */
+        function clearPurchaseHistory() {
+            if (confirm('¿Estás seguro de que quieres limpiar todo el historial de compras? Esta acción no se puede deshacer.')) {
+                let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+                userData.purchases = []; // Vaciar el array de compras
+                saveClientData(userData); // Guardar los datos actualizados
+                renderPurchaseHistory(userData.purchases); // Volver a renderizar el historial vacío
+                alert('Historial de compras limpiado exitosamente.');
+            }
+        }
+
+        // --- Funciones de Productos del Inventario (Compartido con la página de inventario) ---
+
+        /**
+         * Carga los productos desde localStorage.
+         * Si no hay productos, inicializa con una lista por defecto y los guarda.
+         */
+        function loadProductsData() {
+            const storedProducts = localStorage.getItem('productosInventario');
+            if (storedProducts) {
+                productsData = JSON.parse(storedProducts);
+            } else {
+                // Si no hay productos guardados, usa una lista predeterminada
+                productsData = [
+                    { id: 1, nombre: 'Mouse Óptico Pro', precio: 15.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/mouse gamer.jpg' },
+                    { id: 2, nombre: 'Mouse Inalámbrico Logitech', precio: 25.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/mouse inalambrico.jpg' },
+                    { id: 3, nombre: 'Teclado Mecánico RGB', precio: 45.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/teclado gamer.jpg' },
+                    { id: 4, nombre: 'Teclado Estándar', precio: 20.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/teclado.jpg' },
+                    { id: 5, nombre: 'Auriculares Gamer RGB', precio: 60.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/auriculares gamer.jpg' },
+                    { id: 6, nombre: 'Monitor 24" Full HD', precio: 150.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/monitor.jpg' },
+                    { id: 7, nombre: 'Cámara Web HD', precio: 35.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/camara.jpg' },
+                    { id: 8, nombre: 'Impresora Epson Multifunción', precio: 120.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/impresora epso.jpg' },
+                    { id: 9, nombre: 'Router WiFi 5GHz', precio: 50.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/rounter wifi.jpg' },
+                    { id: 10, nombre: 'Silla Gamer Ergonómica', precio: 200.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/silla gamer 1.jpg' },
+                    { id: 11, nombre: 'Silla Gamer Premium', precio: 250.00, categoria: 'accesorios', DISPONIBLE: 10, urlImagen: 'IMAGENES/silla gamers.jpg' },
+                    { id: 12, nombre: 'Laptop Gamer HP Victus', precio: 850.00, categoria: 'computadoras', DISPONIBLE: 10, urlImagen: 'IMAGENES/lapto gamers.jpg' },
+                    { id: 13, nombre: 'PC Oficina Master', precio: 550.00, categoria: 'computadoras', DISPONIBLE: 10, urlImagen: 'IMAGENES/pc 1.jpg' },
+                    { id: 14, nombre: 'PC Gamer Avanzado', precio: 700.00, categoria: 'computadoras', DISPONIBLE: 10, urlImagen: 'IMAGENES/pc 2.jpg' },
+                    { id: 15, nombre: 'PC Básico para Oficina', precio: 400.00, categoria: 'computadoras', DISPONIBLE: 10, urlImagen: 'IMAGENES/pc 3.jpg' },
+                    { id: 16, nombre: 'Mini PC Compacto', precio: 300.00, categoria: 'computadoras', DISPONIBLE: 10, urlImagen: 'IMAGENES/mini cpu.jpg' },
+                    { id: 17, nombre: 'Tarjeta RTX 3060', precio: 400.00, categoria: 'componentes', DISPONIBLE: 10, urlImagen: 'IMAGENES/rx900.webp' },
+                    { id: 18, nombre: 'Tarjeta Gráfica AMD', precio: 350.00, categoria: 'componentes', DISPONIBLE: 10, urlImagen: 'IMAGENES/targeta grafica.jpg' },
+                    { id: 19, nombre: 'Procesador AMD Ryzen', precio: 180.00, categoria: 'componentes', DISPONIBLE: 10, urlImagen: 'IMAGENES/amd rayzer.jpg' },
+                    { id: 20, nombre: 'Procesador Intel Core 7', precio: 220.00, categoria: 'componentes', DISPONIBLE: 10, urlImagen: 'IMAGENES/core 7.jpg' },
+                    { id: 21, nombre: 'Procesador Intel Core', precio: 150.00, categoria: 'componentes', DISPONIBLE: 10, urlImagen: 'IMAGENES/intel core.jpg' },
+                    { id: 22, nombre: 'Disco Duro 1TB SSD', precio: 90.00, categoria: 'componentes', DISPONIBLE: 10, urlImagen: 'IMAGENES/disco 1TB.jpg' }
+                ];
+                // Guarda esta lista por defecto en localStorage para futuras visitas
+                localStorage.setItem('productosInventario', JSON.stringify(productsData));
+            }
+        }
+
+        /**
+         * Renderiza los productos en la cuadrícula de productos, filtrando por categoría.
+         * @param {string} category - La categoría a filtrar ('todos' para mostrar todos).
+         */
+        function renderProducts(category = 'todos') {
+            productListDiv.innerHTML = ''; // Limpiar la lista actual
+
+            const filteredProducts = category === 'todos'
+                ? productsData
+                : productsData.filter(p => p.categoria === category);
+
+            if (filteredProducts.length === 0) {
+                productListDiv.innerHTML = '<p>No hay productos disponibles en esta categoría.</p>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.classList.add('product-item');
+
+                const stockClass = product.DISPONIBLE > 10 ? 'stock-available' :
+                                   product.DISPONIBLE > 0 ? 'stock-low' : 'stock-out';
+                const stockText = product.DISPONIBLE > 0 ? `Stock: ${product.DISPONIBLE}` : 'Agotado';
+                const buttonDisabled = product.DISPONIBLE <= 0;
+
+                productItem.innerHTML = `
+                    <img src="${product.urlImagen || 'https://via.placeholder.com/150x120?text=No+Image'}" alt="${product.nombre}">
+                    <h3>${product.nombre}</h3>
+                    <p class="price">$${product.precio.toFixed(2)}</p>
+                    <p class="stock ${stockClass}">${stockText}</p>
+                    <button class="add-to-cart-btn" data-product-id="${product.id}" ${buttonDisabled ? 'disabled' : ''}>Añadir al Carrito</button>
+                `;
+                productListDiv.appendChild(productItem);
+            });
+
+            // Añadir event listeners a los botones "Añadir al Carrito"
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.productId);
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // --- Funciones del Carrito ---
+
+        /**
+         * Añade un producto al carrito o incrementa su cantidad si ya existe.
+         * Actualiza el stock del producto en productsData.
+         * @param {number} productId - El ID del producto a añadir.
+         */
+        function addToCart(productId) {
+            const productToAdd = productsData.find(p => p.id === productId);
+
+            if (!productToAdd) {
+                alert('Error: Producto no encontrado en el inventario.');
+                return;
+            }
+
+            if (productToAdd.DISPONIBLE <= 0) {
+                alert(`¡Lo sentimos! ${productToAdd.nombre} está agotado.`);
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                if (existingItem.cantidad < productToAdd.DISPONIBLE) {
+                    existingItem.cantidad++;
+                    alert(`¡Cantidad de ${productToAdd.nombre} actualizada en el carrito! Nueva cantidad: ${existingItem.cantidad}`);
+                } else {
+                    alert(`No hay suficiente stock de ${productToAdd.nombre} para añadir más.`);
+                    return;
+                }
+            } else {
+                cart.push({ ...productToAdd, cantidad: 1 });
+                alert(`¡${productToAdd.nombre} añadido al carrito!`);
+            }
+            // Guarda el carrito en los datos del cliente
+            let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+            userData.cart = cart;
+            saveClientData(userData);
+            renderCart(); // Vuelve a renderizar el carrito
+        }
+
+        /**
+         * Elimina un producto del carrito o disminuye su cantidad.
+         * @param {number} productId - El ID del producto a remover.
+         * @param {boolean} removeAll - Si es true, elimina todas las unidades del producto.
+         */
+        function removeFromCart(productId, removeAll = false) {
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+                if (removeAll || cart[existingItemIndex].cantidad <= 1) {
+                    cart.splice(existingItemIndex, 1); // Elimina el item completamente
+                } else {
+                    cart[existingItemIndex].cantidad--; // Disminuye la cantidad
+                }
+                // Guarda el carrito en los datos del cliente
+                let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+                userData.cart = cart;
+                saveClientData(userData);
+                renderCart(); // Vuelve a renderizar el carrito
+            }
+        }
+
+        /**
+         * Actualiza la cantidad de un producto en el carrito.
+         * @param {number} productId - El ID del producto.
+         * @param {number} newQuantity - La nueva cantidad.
+         */
+        function updateCartQuantity(productId, newQuantity) {
+            const productInCart = cart.find(item => item.id === productId);
+            const productInStock = productsData.find(p => p.id === productId);
+
+            if (productInCart && productInStock) {
+                if (newQuantity > 0 && newQuantity <= productInStock.DISPONIBLE) {
+                    productInCart.cantidad = newQuantity;
+                } else if (newQuantity <= 0) {
+                    removeFromCart(productId, true); // Eliminar si la cantidad es 0 o menos
+                } else {
+                    alert(`Solo hay ${productInStock.DISPONIBLE} unidades de ${productInStock.nombre} disponibles.`);
+                    productInCart.cantidad = productInStock.DISPONIBLE; // Establecer a la cantidad máxima disponible
+                }
+                let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+                userData.cart = cart;
+                saveClientData(userData);
+                renderCart();
+            }
+        }
+
+        /**
+         * Renderiza el contenido del carrito en la interfaz.
+         */
+        function renderCart() {
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width: 64px; height: 64px; color: #cbd5e1; margin-bottom: 16px;">
+                            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z"/>
+                            <path d="M9 8H11V17H9V8ZM13 8H15V17H13V8Z"/>
+                        </svg>
+                        <p style="color: #64748b; font-size: 1.1rem;">Tu carrito está vacío</p>
+                        <p style="color: #94a3b8; font-size: 0.9rem;">¡Agrega algunos productos para comenzar!</p>
+                    </div>
+                `;
+                clearCartButton.disabled = true;
+                checkoutButton.disabled = true;
+                return;
+            }
+
+            let total = 0;
+            let cartHtml = '<div class="cart-items">';
+
+            cart.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                const stockDisponible = productsData.find(p => p.id === item.id)?.DISPONIBLE || item.cantidad;
+
+                cartHtml += `
+                    <div class="cart-item-card" data-product-id="${item.id}">
+                        <div class="cart-item-image">
+                            <img src="${item.urlImagen || 'https://via.placeholder.com/80x80?text=Prod'}" alt="${item.nombre}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-name">${item.nombre}</h4>
+                            <p class="cart-item-price">$${item.precio.toFixed(2)} c/u</p>
+                            <div class="cart-item-controls">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus" data-product-id="${item.id}">-</button>
+                                    <span class="quantity-display">${item.cantidad}</span>
+                                    <button class="qty-btn plus" data-product-id="${item.id}" ${item.cantidad >= stockDisponible ? 'disabled' : ''}>+</button>
+                                </div>
+                                <button class="remove-item-btn" data-product-id="${item.id}">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" style="width: 16px; height: 16px;">
+                                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="cart-item-subtotal">Subtotal: $${subtotal.toFixed(2)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartHtml += '</div>';
+
+            // Resumen del carrito
+            cartHtml += `
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span class="total-label">Total:</span>
+                        <span class="total-amount">$${total.toFixed(2)}</span>
+                    </div>
+                    <div class="cart-notice">
+                        <small style="color: #64748b;">Los precios incluyen IVA. Envío gratuito en compras mayores a $200.</small>
+                    </div>
+                </div>
+            `;
+
+            cartContainer.innerHTML = cartHtml;
+
+            // Habilitar botones de acción del carrito
+            clearCartButton.disabled = false;
+            checkoutButton.disabled = false;
+
+            // Añadir event listeners para los controles de cantidad y botones de eliminar
+            document.querySelectorAll('.qty-btn.minus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.productId);
+                    removeFromCart(productId, false); // Disminuir cantidad
+                });
+            });
+
+            document.querySelectorAll('.qty-btn.plus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.productId);
+                    const currentItem = cart.find(item => item.id === productId);
+                    if (currentItem) {
+                        updateCartQuantity(productId, currentItem.cantidad + 1);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.remove-item-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.dataset.productId);
+                    if (confirm('¿Eliminar este producto del carrito?')) {
+                        removeFromCart(productId, true); // Eliminar completamente
+                    }
+                });
+            });
+        }
+
+        /**
+         * Procesa la compra de los productos en el carrito.
+         * Actualiza el balance del cliente y el stock de productos.
+         */
+        function processCheckout() {
+            if (cart.length === 0) {
+                showCartMessage('Tu carrito está vacío.', true);
+                return;
+            }
+
+            let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+            let totalAmount = cart.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+
+            if (userData.balance < totalAmount) {
+                showCartMessage('Saldo insuficiente. Por favor, deposite más fondos.', true);
+                return;
+            }
+
+            // Confirmación del usuario
+            if (!confirm(`Estás a punto de comprar productos por un total de $${totalAmount.toFixed(2)}. ¿Confirmar compra?`)) {
+                return;
+            }
+
+            // Actualizar el balance del cliente
+            userData.balance -= totalAmount;
+            updateWalletBalance(userData.balance);
+
+            // Actualizar el stock de los productos y añadir al historial de compras
+            let updatedProductsData = [...productsData];
+            let newPurchases = [];
+
+            cart.forEach(cartItem => {
+                const productIndex = updatedProductsData.findIndex(p => p.id === cartItem.id);
+                if (productIndex > -1) {
+                    updatedProductsData[productIndex].DISPONIBLE -= cartItem.cantidad;
+                    // Asegúrate de que el stock no sea negativo
+                    if (updatedProductsData[productIndex].DISPONIBLE < 0) {
+                        updatedProductsData[productIndex].DISPONIBLE = 0;
+                    }
+
+                    newPurchases.push({
+                        id: `C-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                        date: new Date().toLocaleDateString('es-VE'),
+                        item: `${cartItem.nombre} (x${cartItem.cantidad})`,
+                        amount: cartItem.precio * cartItem.cantidad,
+                        status: 'Completada'
+                    });
+                }
+            });
+
+            // Actualiza el historial de compras del cliente
+            userData.purchases = (userData.purchases || []).concat(newPurchases);
+            renderPurchaseHistory(userData.purchases); // Volver a renderizar el historial
+
+            // Guarda los productos actualizados en localStorage
+            productsData = updatedProductsData;
+            localStorage.setItem('productosInventario', JSON.stringify(productsData));
+            renderProducts(document.querySelector('.category-button.active')?.dataset.category || 'todos'); // Re-renderizar productos para mostrar stock actualizado
+
+            // Vaciar el carrito del cliente y guardarlo
+            cart = [];
+            userData.cart = cart;
+            saveClientData(userData);
+            renderCart(); // Vuelve a renderizar el carrito vacío
+
+            showCartMessage('¡Compra realizada con éxito! Revisa tu historial de compras.', false);
+        }
+
+        /**
+         * Muestra un mensaje temporal en el área del carrito.
+         * @param {string} message - El mensaje a mostrar.
+         * @param {boolean} isError - True si es un mensaje de error, false para éxito.
+         */
+        function showCartMessage(message, isError = false) {
+            cartMessage.textContent = message;
+            cartMessage.style.display = 'block';
+            cartMessage.style.color = isError ? 'var(--red-error)' : 'var(--primary-blue)';
+            setTimeout(() => {
+                cartMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // --- Event Listeners Globales ---
+
+        // Menú de Hamburguesa
+        hotdogMenuToggle.addEventListener('click', () => {
+            mainMenuContent.classList.toggle('active');
+            hotdogMenuToggle.classList.toggle('open');
+        });
+
+        // Botones de navegación del menú de hamburguesa (si se usan en el perfil del cliente)
+        goToInventoryBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Previene la navegación por defecto del enlace
+            window.location.href = './inventario.html'; // Redirige a la página de inventario
+        });
+
+        irGestionBtn.addEventListener('click', () => {
+            window.location.href = './admin_login.html'; // Redirige a la página de login de administrador
+        });
+
+        adminLoginBtn.addEventListener('click', () => {
+            window.location.href = './admin_login.html'; // Mismo que el anterior, si el botón es redundante, se puede eliminar
+        });
+
+        // Event Listener para "Cerrar Sesión"
+        logoutButton.addEventListener('click', logoutUser);
+
+        function logoutUser() {
+            sessionStorage.removeItem('clientLoggedIn');
+            sessionStorage.removeItem('clientCedula');
+            alert('Has cerrado sesión exitosamente.');
+            window.location.href = './acceso_cliente.html';
+        }
+
+        // Event Listeners para filtrar productos por categoría
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase 'active' de todos y añadirla al clicado
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                renderProducts(this.dataset.category);
+            });
+        });
+
+        // Event Listeners para el carrito
+        clearCartButton.addEventListener('click', () => {
+            if (confirm('¿Estás seguro de que quieres vaciar tu carrito?')) {
+                cart = []; // Vaciar el array del carrito
+                let userData = JSON.parse(localStorage.getItem(currentClientCedula));
+                userData.cart = cart; // Actualizar el carrito en los datos del cliente
+                saveClientData(userData); // Guardar los datos del cliente
+                renderCart(); // Volver a renderizar el carrito (aparecerá vacío)
+                showCartMessage('Carrito vaciado.', false);
+            }
+        });
+
+        checkoutButton.addEventListener('click', processCheckout);
+
+        /**
+         * Imprime el historial de compras del cliente.
+         */
+        function printPurchaseHistory() {
+            const userData = JSON.parse(localStorage.getItem(currentClientCedula));
+            const purchases = userData.purchases || [];
+
+            if (purchases.length === 0) {
+                alert('No hay historial de compras para imprimir.');
+                return;
+            }
+
+            // Crear una ventana nueva para imprimir
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Historial de Compras - ${userData.name || 'Cliente'}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        h1 { text-align: center; color: #3730a3; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        th { background-color: #f2f2f2; }
+                        .total { font-weight: bold; }
+                        .header-info { margin-bottom: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Historial de Compras</h1>
+                    <div class="header-info">
+                        <p><strong>Cliente:</strong> ${userData.name || 'N/A'}</p>
+                        <p><strong>Cédula:</strong> ${userData.cedula}</p>
+                        <p><strong>Fecha de Impresión:</strong> ${new Date().toLocaleDateString('es-VE')}</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID de Compra</th>
+                                <th>Fecha</th>
+                                <th>Artículo</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `);
+
+            purchases.forEach(purchase => {
+                printWindow.document.write(`
+                    <tr>
+                        <td>${purchase.id}</td>
+                        <td>${purchase.date}</td>
+                        <td>${purchase.item}</td>
+                        <td>$${purchase.amount.toFixed(2)}</td>
+                        <td>${purchase.status}</td>
+                    </tr>
+                `);
+            });
+
+            const total = purchases.reduce((sum, purchase) => sum + purchase.amount, 0);
+            printWindow.document.write(`
+                        </tbody>
+                    </table>
+                    <p class="total">Total de Compras: $${total.toFixed(2)}</p>
+                </body>
+                </html>
+            `);
+
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // --- Carga Inicial de Datos al Cargar la Página ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadClientData(); // Carga la información del cliente, balance, historial y carrito
+            loadProductsData(); // Carga los productos del inventario
+            renderProducts('todos'); // Muestra todos los productos por defecto
+            renderCart(); // Asegura que el carrito se muestre con el contenido cargado
+
+            // Event listener para el botón de limpiar historial
+            document.getElementById('clear-history-button').addEventListener('click', clearPurchaseHistory);
+
+            // Event listener para el botón de imprimir historial
+            document.getElementById('print-history-button').addEventListener('click', printPurchaseHistory);
+        });
+
+        // reemplazar/añadir inicialización para mostrar perfil si existe en servidor/local
+        (function initProfile(){
+            // mostrar perfil guardado en localStorage o servidor
+            const stored = (function(){
+                try { return JSON.parse(localStorage.getItem('cliente') || localStorage.getItem('perfilCliente') || 'null'); } catch(e){ return null; }
+            })();
+            if (stored && (stored.nombre || stored.name)) {
+                const el = document.getElementById('profileName');
+                if (el) el.textContent = stored.nombre ?? stored.name;
+            }
+
+            // además, comprobar si hay perfil en servidor (opcional)
+            Api.getRate().then(r => {
+                // sólo ejemplo: mostrar tasa en perfil si existe
+                const rateEl = document.getElementById('rate');
+                if (rateEl) rateEl.value = String(r);
+            }).catch(()=>{ /* ignore */ });
+
+            // hook para otras inicializaciones
+            if (typeof onProfileInit === 'function') onProfileInit();
+        })();
+    </script>
+</body>
+</html>

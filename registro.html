@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro e Inicio de Sesión - KING DISEÑO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* VARIABLES CSS MODERNAS CON TEMA */
+        /* ==================================== */
+        :root {
+            /* Tema Claro */
+            --primary-blue: #1e40af;
+            --dark-blue: #0f172a;
+            --light-blue: #dbeafe;
+            --accent-orange: #f59e0b;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --white: #ffffff;
+            --gray-light: #f1f5f9;
+            --gray-medium: #64748b;
+            --bg-primary: linear-gradient(135deg, var(--gray-light) 0%, #e2e8f0 100%);
+            --bg-secondary: var(--white);
+            --text-primary: var(--dark-blue);
+            --text-secondary: var(--gray-medium);
+            --border-color: rgba(255, 255, 255, 0.8);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --gradient-primary: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-orange) 0%, #ea580c 100%);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple) 0%, #7c3aed 100%);
+        }
+
+        /* Tema Oscuro */
+        [data-theme="dark"] {
+            --primary-blue: #3b82f6;
+            --dark-blue: #f8fafc;
+            --light-blue: #1e293b;
+            --accent-orange: #fbbf24;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --white: #0f172a;
+            --gray-light: #1e293b;
+            --gray-medium: #94a3b8;
+            --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: rgba(30, 41, 59, 0.8);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ==================================== */
+        /* ANIMACIONES MODERNAS */
+        /* ==================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ==================================== */
+        /* HEADER MODERNO */
+        /* ==================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            animation: slideIn 1s ease-out;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            padding: 8px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==================================== */
+        /* CONTENEDOR PRINCIPAL */
+        /* ==================================== */
+        .main-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 120px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        /* ==================================== */
+        /* FORMULARIOS MODERNOS */
+        /* ==================================== */
+        .form-box {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .form-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .form-box.register::before {
+            background: var(--gradient-primary);
+        }
+
+        .form-box h2 {
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .form-box h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .form-box.register h2::after {
+            background: var(--gradient-primary);
+        }
+
+        /* ==================================== */
+        /* GRUPOS DE INPUT MODERNOS */
+        /* ==================================== */
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--light-blue);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        /* ==================================== */
+        /* BOTONES MODERNOS */
+        /* ==================================== */
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            min-height: 56px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-success {
+            background: var(--gradient-accent);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* ==================================== */
+        /* TEMA TOGGLE */
+        /* ==================================== */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        /* ==================================== */
+        /* RESPONSIVE DESIGN */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .main-container {
+                margin-top: 100px;
+                gap: 20px;
+            }
+
+            .form-box {
+                padding: 30px 25px;
+                max-width: 100%;
+            }
+
+            .form-box h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .main-container {
+                margin-top: 80px;
+                padding: 0 10px;
+            }
+
+            .form-box {
+                padding: 25px 20px;
+            }
+
+            .input-group input {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ==================================== */
+        /* ANIMACIONES DE CARGA */
+        /* ==================================== */
+        .loading {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ==================================== */
+        /* MENSAJES DE ERROR/SUCCESS */
+        /* ==================================== */
+        .message {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            animation: pulse 2s ease-in-out;
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%);
+            color: var(--white);
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="theme-toggle" title="Cambiar Tema">
+        🌙
+    </button>
+
+    <!-- Header -->
+    <header>
+        <h1>KING DISEÑO</h1>
+        <nav class="header-nav">
+            <button class="nav-btn" onclick="window.location.href='index.html'">← Tienda</button>
+            <button class="nav-btn" onclick="window.location.href='gestion.html'">Panel Admin</button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Registration Form -->
+        <div class="form-box register">
+            <h2>Registro de Usuario</h2>
+            <form id="register-form" action="/api/clients" method="POST">
+                <div class="input-group">
+                    <label for="reg-nombre">👤 Nombre Completo:</label>
+                    <input type="text" id="reg-nombre" name="nombre" placeholder="Tu nombre completo" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-cedula">🆔 Cédula:</label>
+                    <input type="text" id="reg-cedula" name="cedula" placeholder="V-12345678" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-email">📧 Email:</label>
+                    <input type="email" id="reg-email" name="email" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-telefono">📱 Teléfono:</label>
+                    <input type="tel" id="reg-telefono" name="telefono" placeholder="+58 412-1234567" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>🚀 Crear Cuenta</span>
+                </button>
+            </form>
+            <div id="register-message"></div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="form-box">
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form" action="/api/auth/login" method="POST">
+                <div class="input-group">
+                    <label for="login-cedula">🆔 Cédula:</label>
+                    <input type="text" id="login-cedula" name="cedula" placeholder="V-12345678" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="login-email">📧 Email:</label>
+                    <input type="email" id="login-email" name="email" placeholder="tu@email.com" required>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <span>🔐 Iniciar Sesión</span>
+                </button>
+            </form>
+            <div id="login-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const themeToggle = document.getElementById('theme-toggle');
+
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+                themeToggle.title = 'Cambiar a Tema Claro';
+            } else {
+                themeToggle.textContent = '🌙';
+                themeToggle.title = 'Cambiar a Tema Oscuro';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = html.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                html.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+                themeToggle.title = 'Cambiar a Tema Oscuro';
+                showMessage('☀️ Tema claro activado', 'success');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+                themeToggle.title = 'Cambiar a Tema Claro';
+                showMessage('🌙 Tema oscuro activado', 'success');
+            }
+        }
+
+        // Form Handling
+        async function handleRegister(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            // Show loading state
+            btn.classList.add('loading');
+            btn.innerHTML = '<span>Cargando...</span>';
+
+            try {
+                const formData = new FormData(form);
+                const clientData = {
+                    id: 'client_' + Date.now(),
+                    nombre: formData.get('nombre'),
+                    cedula: formData.get('cedula'),
+                    email: formData.get('email'),
+                    telefono: formData.get('telefono'),
+                    balance: 0,
+                    fechaRegistro: new Date().toISOString(),
+                    ultimaActividad: new Date().toISOString()
+                };
+
+                const response = await fetch('/api/clients', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(clientData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ ¡Registro exitoso! Bienvenido a KING DISEÑO', 'success', 'register-message');
+                    form.reset();
+                    setTimeout(() => {
+                        // Auto-fill login form
+                        document.getElementById('login-cedula').value = clientData.cedula;
+                        document.getElementById('login-email').value = clientData.email;
+                    }, 2000);
+                } else {
+                    showMessage(`❌ Error: ${result.error || 'No se pudo registrar'}`, 'error', 'register-message');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showMessage('❌ Error de conexión. Inténtalo de nuevo.', 'error', 'register-message');
+            } finally {
+                btn.classList.remove('loading');
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            // Show loading state
+            btn.classList.add('loading');
+            btn.innerHTML = '<span>Verificando...</span>';
+
+            try {
+                const cedula = document.getElementById('login-cedula').value;
+                const email = document.getElementById('login-email').value;
+
+                // Get all clients and find matching one
+                const response = await fetch('/api/clients');
+                const clients = await response.json();
+
+                const client = clients.find(c =>
+                    c.cedula === cedula && c.email === email
+                );
+
+                if (client) {
+                    // Store client session
+                    localStorage.setItem('cliente', JSON.stringify(client));
+                    localStorage.setItem('perfilCliente', JSON.stringify(client));
+
+                    showMessage('✅ ¡Inicio de sesión exitoso! Redirigiendo...', 'success', 'login-message');
+
+                    setTimeout(() => {
+                        window.location.href = 'perfil.html';
+                    }, 1500);
+                } else {
+                    showMessage('❌ Credenciales incorrectas. Verifica tu cédula y email.', 'error', 'login-message');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('❌ Error de conexión. Inténtalo de nuevo.', 'error', 'login-message');
+            } finally {
+                btn.classList.remove('loading');
+                btn.innerHTML = originalText;
+            }
+        }
+
+        function showMessage(message, type, targetId = null) {
+            const target = targetId ? document.getElementById(targetId) : document.body;
+
+            // Remove existing messages
+            const existing = target.querySelector('.message');
+            if (existing) existing.remove();
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = message;
+
+            target.appendChild(messageDiv);
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+
+            // Event listeners
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+            // Check if user is already logged in
+            const existingClient = localStorage.getItem('cliente') || localStorage.getItem('perfilCliente');
+            if (existingClient) {
+                showMessage('ℹ️ Ya tienes una sesión activa. Redirigiendo...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'perfil.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
